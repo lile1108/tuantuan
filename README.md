@@ -105,9 +105,56 @@
 
 **大模型负责理解问题和组织表达。身份、可读范围、授权是否有效、消息交给谁，由服务端逐项确认。**
 
-[![团团技术架构图，展示手机与微信两种入口、授权检查、记忆检索、后台任务、家庭协作、存储与外部服务](docs/项目介绍/tuantuan-architecture.png)](docs/项目介绍/tuantuan-architecture.png)
+[![团团技术架构图：用户入口层、网关与通信层、业务后端核心、数据存储层、外部模型与平台能力](docs/项目介绍/tuantuan-architecture-flow.jpg)](docs/项目介绍/tuantuan-architecture-flow.jpg)
 
-[查看高清 PNG](docs/项目介绍/tuantuan-architecture.png) · [查看 SVG 矢量源图](docs/项目介绍/tuantuan-architecture.svg)
+[查看原图](docs/项目介绍/tuantuan-architecture-flow.jpg)
+
+<details>
+<summary>展开可编辑 Mermaid 架构图源码</summary>
+
+```mermaid
+flowchart TB
+  subgraph L1["01 用户入口层（双端并行 · 账号分库）"]
+    PWA["手机网页端 PWA（app/）\nCanvas 2D 二维骨骼 · 双录音引擎\n正式家庭账号（1–12人）/ 评委隔离试用版"]
+    WX["微信 ClawBot 接入层（bridge/）\nNode.js 24 + TS + OpenClaw\nopenclaw-weixin · 防双发接管 · 24h窗口门禁"]
+  end
+
+  subgraph L2["02 网关与通信层"]
+    GW["同源 HTTPS · X-NHB 防跨站 · WebP + gzip 静态优化\nSSE 流式 / 评委端 WebSocket + 断线 HTTP 轮询（job_id）\n音频魔数校验/转码 · 48kbps MP3 朗读 · 图片剥离 EXIF/GPS"]
+  end
+
+  subgraph L3["03 业务后端核心（backend/ · Python 3.11 + FastAPI）"]
+    AUTH["身份与授权守门员\n按 family_id + member_id 硬隔离\n对象 / 用途 / 期限 / 版本校验\n撤回作废旧结果（403 / 409）"]
+    MEM["混合记忆检索引擎\nSQL 先过滤本人 · 拒谈/排除拆分\n默认：词法 + 概念稀疏向量倒排\n可选：本机量化 bge-small-zh ONNX"]
+    ASYNC["对话与异步任务引擎\n严格 JSON + 原话依据核对\ncomplex_jobs 后台线程续跑\n团团大脑最小执行时间线"]
+    AGENT["选礼、技能与家庭共创\n硬条件先筛 + 授权偏好排序\n2–4 问白名单技能向导\n时空口袋 / 声音照片 / 合画 / 合影"]
+  end
+
+  subgraph L4["04 数据存储层（SQLite 本地持久化）"]
+    DB["正式库 households.sqlite3 · 微信独立路由库 · 评委临时库\n触发器联动清理向量与旧授权 · 私有媒体目录（位于 app/ 外）"]
+  end
+
+  subgraph L5["05 外部模型与平台能力（最小必要数据外发）"]
+    DS["DeepSeek（deepseek-flash）\n日常结构化对话 · 复杂思考流 · 技能草稿"]
+    BL["阿里云百炼（可选启用）\nqwen3-asr-flash 转写 · qwen3-tts-flash 萌音\nQwen 单图/两图观察（确认后入库）"]
+    EC["商品与平台入口\n白名单搜索直达（京东/淘宝/值得买）\n模拟目录闭环 · 万邦查价适配器（待授权）"]
+  end
+
+  PWA --> GW
+  WX --> GW
+  GW --> AUTH
+  AUTH --> MEM
+  AUTH --> ASYNC
+  AUTH --> AGENT
+  MEM --> DB
+  ASYNC --> DB
+  AGENT --> DB
+  ASYNC --> DS
+  AGENT --> BL
+  AGENT --> EC
+```
+
+</details>
 
 | 层次 | 主要实现 | 职责 |
 | --- | --- | --- |
@@ -350,7 +397,7 @@ docs/                        产品、技术方案、实验与演示材料
 
 ## 进一步阅读
 
-- [家庭选礼流程与权限示意图](docs/项目介绍/团团核心流程与隐私隔离图.png)
+- [飞书版项目说明文档](docs/项目介绍/团团项目说明文档-飞书版.md) / [家庭选礼流程与权限示意图](docs/项目介绍/团团核心流程与隐私隔离图.png)
 - [项目说明书 Markdown](docs/项目介绍/团团-有记忆有温度的家庭智能体.md) / [可编辑 Word 版本](docs/项目介绍/团团-有记忆有温度的家庭智能体.docx)
 - [产品需求 V0.4](docs/01-产品需求.md) / [早期技术方案](docs/02-技术方案.md) / [家庭创新阶段技术方案](docs/07-团团创新阶段技术方案.md)
 - [检索实验与取舍](docs/retrieval-v3/README.md) / [演示手册](docs/项目介绍/演示手册.md)
