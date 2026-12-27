@@ -1,0 +1,180 @@
+{
+  "sha256": "197b736aa6d9e9db449ec5f1fffa626fdd6792ac9235588fe38b10b1995eb255",
+  "mode": "baseline",
+  "queries": 46,
+  "positive": 26,
+  "abstained": 16,
+  "hits": 21,
+  "targets": 28,
+  "extras": 11,
+  "recall": 0.7308,
+  "precision": 0.6562,
+  "groups": {
+    "direct": 7,
+    "paraphrase": 1,
+    "multi_exclude": 3,
+    "negative": 3,
+    "isolation_history": 8,
+    "unrelated": 7
+  },
+  "build_ms": 1.9,
+  "p50_ms": 0.162,
+  "p95_ms": 0.339,
+  "errors": [
+    {
+      "id": 4,
+      "expected": [
+        "周六活动"
+      ],
+      "got": [
+        "周六活动",
+        "周日活动"
+      ],
+      "exact": false
+    },
+    {
+      "id": 9,
+      "expected": [
+        "雨伞位置"
+      ],
+      "got": [],
+      "exact": false
+    },
+    {
+      "id": 10,
+      "expected": [
+        "通勤"
+      ],
+      "got": [],
+      "exact": false
+    },
+    {
+      "id": 11,
+      "expected": [
+        "宠物喂食"
+      ],
+      "got": [
+        "纪念日",
+        "宠物喂食"
+      ],
+      "exact": false
+    },
+    {
+      "id": 12,
+      "expected": [
+        "周六活动"
+      ],
+      "got": [],
+      "exact": false
+    },
+    {
+      "id": 13,
+      "expected": [
+        "纪念日"
+      ],
+      "got": [
+        "纪念日",
+        "宠物喂食"
+      ],
+      "exact": false
+    },
+    {
+      "id": 14,
+      "expected": [
+        "旅途座位"
+      ],
+      "got": [],
+      "exact": false
+    },
+    {
+      "id": 15,
+      "expected": [
+        "取件"
+      ],
+      "got": [],
+      "exact": false
+    },
+    {
+      "id": 16,
+      "expected": [
+        "枕头"
+      ],
+      "got": [],
+      "exact": false
+    },
+    {
+      "id": 17,
+      "expected": [
+        "周日活动"
+      ],
+      "got": [],
+      "exact": false
+    },
+    {
+      "id": 21,
+      "expected": [
+        "阅读灯"
+      ],
+      "got": [
+        "阅读灯",
+        "早餐"
+      ],
+      "exact": false
+    },
+    {
+      "id": 23,
+      "expected": [
+        "周日活动"
+      ],
+      "got": [
+        "周日活动",
+        "周六活动"
+      ],
+      "exact": false
+    },
+    {
+      "id": 24,
+      "expected": [
+        "早餐"
+      ],
+      "got": [
+        "早餐",
+        "阅读灯"
+      ],
+      "exact": false
+    },
+    {
+      "id": 25,
+      "expected": [],
+      "got": [
+        "阅读灯"
+      ],
+      "exact": false
+    },
+    {
+      "id": 26,
+      "expected": [],
+      "got": [
+        "早餐"
+      ],
+      "exact": false
+    },
+    {
+      "id": 29,
+      "expected": [],
+      "got": [
+        "雨伞位置"
+      ],
+      "exact": false
+    },
+    {
+      "id": 40,
+      "expected": [],
+      "got": [
+        "纪念日",
+        "宠物喂食"
+      ],
+      "exact": false
+    }
+  ]
+}

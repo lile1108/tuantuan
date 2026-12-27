@@ -1,0 +1,410 @@
+[
+  {
+    "screen": "growth",
+    "width": 320,
+    "overflow": 0,
+    "height": 909,
+    "controls": 8,
+    "outside": 0
+  },
+  {
+    "screen": "growth-hat",
+    "width": 320,
+    "overflow": 0,
+    "height": 828,
+    "controls": 6,
+    "outside": 0
+  },
+  {
+    "screen": "growth-sound",
+    "width": 320,
+    "overflow": 0,
+    "height": 625,
+    "controls": 4,
+    "outside": 0
+  },
+  {
+    "screen": "growth-lesson",
+    "width": 320,
+    "overflow": 0,
+    "height": 557,
+    "controls": 1,
+    "outside": 0
+  },
+  {
+    "screen": "growth-glossary",
+    "width": 320,
+    "overflow": 0,
+    "height": 557,
+    "controls": 2,
+    "outside": 0
+  },
+  {
+    "screen": "growth-skill",
+    "width": 320,
+    "overflow": 0,
+    "height": 557,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "growth-room",
+    "width": 320,
+    "overflow": 0,
+    "height": 557,
+    "controls": 2,
+    "outside": 0
+  },
+  {
+    "screen": "growth-wish",
+    "width": 320,
+    "overflow": 0,
+    "height": 593,
+    "controls": 4,
+    "outside": 0
+  },
+  {
+    "screen": "family",
+    "width": 320,
+    "overflow": 0,
+    "height": 1122,
+    "controls": 11,
+    "outside": 0
+  },
+  {
+    "screen": "family-members",
+    "width": 320,
+    "overflow": 0,
+    "height": 597,
+    "controls": 1,
+    "outside": 0
+  },
+  {
+    "screen": "family-gift",
+    "width": 320,
+    "overflow": 0,
+    "height": 557,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "family-pocket",
+    "width": 320,
+    "overflow": 0,
+    "height": 1428,
+    "controls": 10,
+    "outside": 0
+  },
+  {
+    "screen": "family-challenge",
+    "width": 320,
+    "overflow": 0,
+    "height": 557,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "family-help",
+    "width": 320,
+    "overflow": 0,
+    "height": 764,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "family-care",
+    "width": 320,
+    "overflow": 0,
+    "height": 724,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "family-vision",
+    "width": 320,
+    "overflow": 0,
+    "height": 674,
+    "controls": 4,
+    "outside": 0
+  },
+  {
+    "screen": "family-wish",
+    "width": 320,
+    "overflow": 0,
+    "height": 557,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "growth",
+    "width": 390,
+    "overflow": 0,
+    "height": 917,
+    "controls": 8,
+    "outside": 0
+  },
+  {
+    "screen": "growth-hat",
+    "width": 390,
+    "overflow": 0,
+    "height": 829,
+    "controls": 6,
+    "outside": 0
+  },
+  {
+    "screen": "growth-sound",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 4,
+    "outside": 0
+  },
+  {
+    "screen": "growth-lesson",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 1,
+    "outside": 0
+  },
+  {
+    "screen": "growth-glossary",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 2,
+    "outside": 0
+  },
+  {
+    "screen": "growth-skill",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "growth-room",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 2,
+    "outside": 0
+  },
+  {
+    "screen": "growth-wish",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 4,
+    "outside": 0
+  },
+  {
+    "screen": "family",
+    "width": 390,
+    "overflow": 0,
+    "height": 1130,
+    "controls": 11,
+    "outside": 0
+  },
+  {
+    "screen": "family-members",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 1,
+    "outside": 0
+  },
+  {
+    "screen": "family-gift",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "family-pocket",
+    "width": 390,
+    "overflow": 0,
+    "height": 1386,
+    "controls": 10,
+    "outside": 0
+  },
+  {
+    "screen": "family-challenge",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "family-help",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "family-care",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "family-vision",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 4,
+    "outside": 0
+  },
+  {
+    "screen": "family-wish",
+    "width": 390,
+    "overflow": 0,
+    "height": 737,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "growth",
+    "width": 430,
+    "overflow": 0,
+    "height": 920,
+    "controls": 8,
+    "outside": 0
+  },
+  {
+    "screen": "growth-hat",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 6,
+    "outside": 0
+  },
+  {
+    "screen": "growth-sound",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 4,
+    "outside": 0
+  },
+  {
+    "screen": "growth-lesson",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 1,
+    "outside": 0
+  },
+  {
+    "screen": "growth-glossary",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 2,
+    "outside": 0
+  },
+  {
+    "screen": "growth-skill",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "growth-room",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 2,
+    "outside": 0
+  },
+  {
+    "screen": "growth-wish",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 4,
+    "outside": 0
+  },
+  {
+    "screen": "family",
+    "width": 430,
+    "overflow": 0,
+    "height": 1133,
+    "controls": 11,
+    "outside": 0
+  },
+  {
+    "screen": "family-members",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 1,
+    "outside": 0
+  },
+  {
+    "screen": "family-gift",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "family-pocket",
+    "width": 430,
+    "overflow": 0,
+    "height": 1365,
+    "controls": 10,
+    "outside": 0
+  },
+  {
+    "screen": "family-challenge",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "family-help",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "family-care",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 3,
+    "outside": 0
+  },
+  {
+    "screen": "family-vision",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 4,
+    "outside": 0
+  },
+  {
+    "screen": "family-wish",
+    "width": 430,
+    "overflow": 0,
+    "height": 821,
+    "controls": 3,
+    "outside": 0
+  }
+]

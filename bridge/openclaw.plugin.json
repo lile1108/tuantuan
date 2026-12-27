@@ -1,0 +1,37 @@
+{
+  "id": "naihuangbao-bridge",
+  "activation": {
+    "onStartup": true
+  },
+  "name": "Naihuangbao WeChat Bridge",
+  "description": "Local bridge between OpenClaw WeChat (openclaw-weixin) private chats and the Naihuangbao HTTP backend.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiBaseUrl": {
+        "type": "string",
+        "description": "Local backend URL (e.g. http://127.0.0.1:8787 or 8790 for fixture)"
+      },
+      "routesPath": {
+        "type": "string",
+        "description": "Path to local private route mapping JSON file"
+      },
+      "turnTimeoutMs": {
+        "type": "number",
+        "description": "HTTP timeout for POST /v1/turn in milliseconds (default 12000)"
+      },
+      "probeOnly": {
+        "type": "boolean",
+        "description": "When true, log redacted field presence only and do not forward to backend"
+      },
+      "allowedChannels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Allowed OpenClaw channel IDs (default: openclaw-weixin, weixin, wechat)"
+      }
+    }
+  }
+}

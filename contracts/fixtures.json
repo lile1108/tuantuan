@@ -1,0 +1,25 @@
+{
+  "family": "sim_home",
+  "members": [
+    {"member": "小满", "role": "child_demo", "account_ref": "sim_a", "peer_ref": "sim_1"},
+    {"member": "王奶奶", "role": "elder", "account_ref": "sim_b", "peer_ref": "sim_2"},
+    {"member": "爸爸", "role": "adult", "account_ref": "sim_c", "peer_ref": "sim_3"}
+  ],
+  "turn": {
+    "account_ref": "sim_a",
+    "peer_ref": "sim_1",
+    "event_id": "evt_001",
+    "kind": "text",
+    "text": "我把录一段声音让人猜叫作给耳朵拍照片。"
+  },
+  "reply": {"action": "reply", "text": "这张照片得闭上眼睛才看得见呀！你想录什么声音？"},
+  "duplicate": {"action": "ignore"},
+  "claim": {
+    "job_id": "sim_job_001",
+    "account_ref": "sim_b",
+    "peer_ref": "sim_2",
+    "text": "小满想请您出一道声音谜题，您愿意吗？",
+    "valid_for_ms": 5000
+  },
+  "result": {"status": "submitted"}
+}

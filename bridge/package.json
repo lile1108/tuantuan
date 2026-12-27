@@ -1,0 +1,31 @@
+{
+  "name": "naihuangbao-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WeChat ClawBot (OpenClaw) bridge and outbound worker for Naihuangbao Hackathon Demo",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "openclaw": {
+    "extensions": ["./dist/index.js"]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "worker": "node dist/worker.js",
+    "driver": "node dist/driver.js",
+    "replay": "npm run build && node dist/replay.js",
+    "perf": "npm run build && node dist/perf.js"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.5.12"
+  },
+  "devDependencies": {
+    "@tencent-weixin/openclaw-weixin": "2.4.10",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.3"
+  }
+}

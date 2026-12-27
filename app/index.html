@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preload" as="image" href="/room.svg" fetchpriority="high">
+  <link rel="modulepreload" href="/plush_rig.js" fetchpriority="low">
+  <title>团团 · 我们的小屋</title>
+  <meta name="theme-color" content="#f9e4cc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="icon" href="/icon-192.png">
+
+</head>
+<body>
+<div id="shell">
+  <section id="auth-gate" aria-label="正式家庭账号" hidden></section>
+  <header>
+    <button id="role" type="button" aria-label="切换演示角色"></button>
+    <span class="wordmark sr-only">团团</span>
+    <div id="mode-switch" role="group" aria-label="对话模式切换">
+      <button id="mode-chat-btn" type="button" class="mode-pill is-active" aria-pressed="true">聊天</button>
+      <button id="mode-complex-btn" type="button" class="mode-pill" aria-pressed="false">复杂</button>
+    </div>
+    <button id="audio" type="button" aria-label="朗读开关"></button>
+  </header>
+  <main id="home" data-voice-state="idle" data-session="off" data-resting="false">
+    <div id="scene" aria-hidden="true">
+      <svg viewBox="0 0 1086 1448" preserveAspectRatio="none">
+        <defs>
+          <!-- Keep the window and furniture still. Soft edges blend into the rug. -->
+          <image id="plush-source" href="/room.svg" width="1086" height="1448" preserveAspectRatio="none"/>
+          <filter id="soft-seam" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="14"/>
+          </filter>
+          <mask id="plush-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1086" height="1448">
+            <path fill="white" filter="url(#soft-seam)" d="M160 1090 Q160 1000 230 942 Q277 733 342 711 Q270 530 478 564 Q690 458 660 658 Q764 690 799 755 Q930 719 889 904 L831 995 Q864 1275 677 1277 L357 1277 Q218 1260 160 1090Z"/>
+          </mask>
+          <mask id="leaf-mask">
+            <path fill="white" filter="url(#soft-seam)" d="M310 582 L644 533 L658 628 L490 703 L307 716Z"/>
+          </mask>
+          <filter id="paw-edge"><feGaussianBlur stdDeviation="2.2"/></filter>
+          <path id="raised-shape" d="M755 825 Q793 765 837 793 C895 835 850 944 781 971 Q795 917 760 884Z"/>
+          <path id="front-shape" d="M388 1100 Q405 1044 465 1038 C539 1034 557 1100 500 1120 Q425 1155 388 1122Z"/>
+          <path id="left-shape" d="M439 1170 C459 1116 532 1098 564 1146 C599 1196 550 1244 482 1230 Q429 1223 439 1170Z"/>
+          <path id="right-shape" d="M662 1180 C674 1112 737 1077 776 1127 C803 1164 757 1223 704 1218 Q657 1216 662 1180Z"/>
+          <mask id="wave-mask"><use href="#raised-shape" fill="white" filter="url(#paw-edge)"/></mask>
+          <mask id="front-mask"><use href="#front-shape" fill="white" filter="url(#paw-edge)"/></mask>
+          <mask id="toe-mask"><use href="#left-shape" fill="white" filter="url(#paw-edge)"/></mask>
+          <mask id="other-mask"><use href="#right-shape" fill="white" filter="url(#paw-edge)"/></mask>
+          <linearGradient id="chest-fill" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="1100" y2="1218">
+            <stop stop-color="#ffdb94"/><stop offset=".56" stop-color="#df9e43"/><stop offset=".9" stop-color="#85501b"/><stop offset="1" stop-color="#533512"/>
+          </linearGradient>
+          <clipPath id="foot-contact">
+            <path d="M428 1198 Q499 1225 586 1205 Q507 1274 428 1198Z M650 1204 Q733 1215 795 1166 Q766 1247 650 1204Z"/>
+          </clipPath>
+          <mask id="bell-mask">
+            <circle fill="white" filter="url(#soft-seam)" cx="636" cy="1030" r="67"/>
+          </mask>
+          <radialGradient id="fur-patch">
+            <stop offset=".79" stop-color="#ffce76"/><stop offset="1" stop-color="#ffce76" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="smile-shade" x2="0" y2="1">
+            <stop stop-color="#8f2d0d"/><stop offset="1" stop-color="#ff7645"/>
+          </linearGradient>
+        </defs>
+        <g id="plush-pose">
+          <g id="plush-breath">
+            <g mask="url(#plush-mask)">
+              <use href="#plush-source"/>
+              <g id="plush-leaves" mask="url(#leaf-mask)"><use href="#plush-source"/></g>
+              <g id="plush-bell" mask="url(#bell-mask)"><use href="#plush-source"/></g>
+            </g>
+            <!-- Fill the space behind each articulated limb before painting its fur. -->
+            <g filter="url(#paw-edge)">
+              <g mask="url(#wave-mask)"><use href="#plush-source" x="-114"/></g>
+              <use href="#front-shape" fill="#efaf54"/>
+              <use href="#left-shape" fill="url(#chest-fill)"/>
+              <use href="#right-shape" fill="url(#chest-fill)"/>
+              <g clip-path="url(#foot-contact)">
+                <use href="#plush-source" y="-70"/>
+                <rect x="430" y="1170" width="370" height="70" fill="#432708" opacity=".48"/>
+              </g>
+            </g>
+            <g id="wave-paw" mask="url(#wave-mask)"><use href="#plush-source"/></g>
+            <g id="front-paw" mask="url(#front-mask)"><use href="#plush-source"/></g>
+            <g id="kick-paw" mask="url(#toe-mask)"><use href="#plush-source"/></g>
+            <g id="other-paw" mask="url(#other-mask)"><use href="#plush-source"/></g>
+        <g class="plush-eyes" transform="rotate(-12 560 820)">
+          <ellipse cx="465" cy="820" rx="50" ry="58" fill="url(#fur-patch)"/>
+          <ellipse cx="658" cy="820" rx="46" ry="54" fill="url(#fur-patch)"/>
+          <path d="M440 818q24 22 50 0 M633 818q24 22 50 0" fill="none" stroke="#643314" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <g class="plush-smile" transform="rotate(-12 576 866)">
+          <ellipse cx="576" cy="866" rx="64" ry="55" fill="url(#fur-patch)"/>
+          <path d="M539 842Q576 848 613 842C613 916 539 916 539 842" fill="url(#smile-shade)"/>
+        </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div id="dusk-veil" aria-hidden="true"></div>
+    <div id="stage-top">
+      <div id="bubble-wrap">
+        <div id="bubble" aria-live="polite" tabindex="0">小屋开门啦…</div>
+        <div id="reply-links" hidden aria-label="商品搜索直达"></div>
+        <button id="expand-bubble" type="button" hidden>展开全文</button>
+      </div>
+    </div>
+    <div id="stage-center">
+      <button id="bun" type="button" aria-label="摸摸团团">
+        <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <!-- Fluffy plush butter-cream fur gradients -->
+            <radialGradient id="dough" cx=".38" cy=".28" r=".72">
+              <stop offset="0" stop-color="#fffef6"/>
+              <stop offset=".48" stop-color="#fff4ca"/>
+              <stop offset=".82" stop-color="#ffd983"/>
+              <stop offset=".95" stop-color="#f2b25c"/>
+              <stop offset="1" stop-color="#e39747"/>
+            </radialGradient>
+            <radialGradient id="dough-belly" cx=".5" cy=".42" r=".55">
+              <stop offset="0" stop-color="#fffef9" stop-opacity=".95"/>
+              <stop offset=".68" stop-color="#fff8de" stop-opacity=".7"/>
+              <stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="plush-halo" cx=".5" cy=".5" r=".5">
+              <stop offset=".72" stop-color="#fff7d4" stop-opacity="0"/>
+              <stop offset=".92" stop-color="#fff8dc" stop-opacity=".68"/>
+              <stop offset="1" stop-color="#ffe39c" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="blush">
+              <stop offset="0" stop-color="#ff7f68" stop-opacity=".86"/>
+              <stop offset=".62" stop-color="#ffa182" stop-opacity=".38"/>
+              <stop offset="1" stop-color="#ffa879" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ear" x2="0" y2="1">
+              <stop stop-color="#ffd160"/>
+              <stop offset="1" stop-color="#ee943d"/>
+            </linearGradient>
+            <linearGradient id="scarf" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f27a57"/>
+              <stop offset=".55" stop-color="#e35f40"/>
+              <stop offset="1" stop-color="#c9482e"/>
+            </linearGradient>
+            <radialGradient id="gold-bell" cx=".36" cy=".32" r=".68">
+              <stop offset="0" stop-color="#fff7bd"/>
+              <stop offset=".45" stop-color="#ffc938"/>
+              <stop offset=".88" stop-color="#e5971d"/>
+              <stop offset="1" stop-color="#bd7011"/>
+            </radialGradient>
+            <linearGradient id="leaf-l" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#a8d86b"/>
+              <stop offset="1" stop-color="#65a654"/>
+            </linearGradient>
+            <linearGradient id="leaf-r" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#76be65"/>
+              <stop offset="1" stop-color="#3e8453"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Ambient state-driven cues (controlled strictly by A1 voiceState & resting) -->
+          <g id="listen-waves" fill="none" stroke="#3c7f63" stroke-width="3.6" stroke-linecap="round">
+            <path class="wave-inner" d="M32 128Q18 150 32 172"/>
+            <path class="wave-outer" d="M18 116Q2 150 18 184"/>
+            <path class="wave-inner" d="M288 128Q302 150 288 172"/>
+            <path class="wave-outer" d="M302 116Q318 150 302 184"/>
+          </g>
+          <g id="think-dots" fill="#fffdf3" stroke="#b97b42" stroke-width="2.6">
+            <circle class="td1" cx="248" cy="78" r="6"/>
+            <circle class="td2" cx="268" cy="58" r="9"/>
+            <circle class="td3" cx="292" cy="38" r="12"/>
+          </g>
+          <g id="sleep-z" fill="none" stroke="#855a37" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+            <path class="sz1" d="M238 82H252L238 96H252"/>
+            <path class="sz2" d="M262 52H282L262 72H282"/>
+          </g>
+          <g id="pet-sparkles" fill="#ffd24c" stroke="#c2742c" stroke-width="1.8" stroke-linejoin="round">
+            <path class="sp1" d="M48 70L52 80L62 84L52 88L48 98L44 88L34 84L44 80Z"/>
+            <path class="sp2" d="M270 86L273 93L280 96L273 99L270 106L267 99L260 96L267 93Z"/>
+          </g>
+
+          <ellipse id="bun-shadow" cx="160" cy="270" rx="118" ry="17" fill="#526444" opacity=".26"/>
+          <g id="body" stroke="#995b2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <!-- Soft warm outer plush halo -->
+            <ellipse cx="160" cy="170" rx="142" ry="108" fill="url(#plush-halo)" stroke="none"/>
+
+            <!-- Little warm cushion feet -->
+            <ellipse cx="101" cy="254" rx="33" ry="19" fill="url(#ear)" transform="rotate(-11 101 254)"/>
+            <ellipse cx="221" cy="254" rx="33" ry="19" fill="url(#ear)" transform="rotate(11 221 254)"/>
+            <ellipse cx="95" cy="250" rx="12" ry="6" fill="#ffe7a3" opacity=".55" stroke="none" transform="rotate(-11 95 250)"/>
+            <ellipse cx="215" cy="250" rx="12" ry="6" fill="#ffe7a3" opacity=".55" stroke="none" transform="rotate(11 215 250)"/>
+
+            <!-- Fluffy plush cloud-dough silhouette with gentle wool tufts -->
+            <path d="M160 57
+              C182 55 203 61 220 71
+              Q228 69 232 78
+              C256 96 276 124 285 154
+              Q292 162 288 172
+              C295 198 288 228 263 245
+              C236 261 196 262 160 262
+              C122 262 82 260 55 244
+              C30 227 23 197 31 171
+              Q27 161 34 153
+              C43 123 64 95 88 78
+              Q93 69 101 71
+              C118 61 138 56 160 57Z" fill="url(#dough)"/>
+
+            <!-- Plush inner belly glow & delicate fuzzy fur-tuft highlights -->
+            <ellipse cx="160" cy="192" rx="92" ry="62" fill="url(#dough-belly)" stroke="none"/>
+            <path d="M62 136Q72 111 96 98" stroke="#fffef8" stroke-width="8.5" opacity=".88" fill="none"/>
+            <path d="M236 104Q250 118 258 134" stroke="#fff9de" stroke-width="5.5" opacity=".55" fill="none"/>
+            <!-- Soft bun crown creases & fluffy wool texture strokes -->
+            <path d="M126 86Q138 62 159 60Q154 78 151 89M171 61Q188 68 197 84" stroke="#f0be6c" fill="none" stroke-width="6.5" opacity=".85"/>
+            <g fill="none" stroke="#e5a755" stroke-width="2.4" opacity=".5">
+              <path d="M47 166Q51 160 55 166"/>
+              <path d="M265 166Q269 160 273 166"/>
+              <path d="M68 222Q73 216 78 223"/>
+              <path d="M242 222Q247 216 252 223"/>
+              <path d="M114 96Q118 91 122 96"/>
+              <path d="M199 96Q203 91 207 96"/>
+            </g>
+
+            <!-- Velvety spring sprout -->
+            <g id="sprout">
+              <path d="M159 66Q155 43 171 31" stroke="#366b47" stroke-width="5.8"/>
+              <path d="M160 52Q121 66 106 25Q149 14 160 52Z" fill="url(#leaf-l)" stroke="#427245" stroke-width="2.8"/>
+              <path d="M163 44Q175 3 219 14Q209 56 163 44Z" fill="url(#leaf-r)" stroke="#356847" stroke-width="2.8"/>
+              <path d="M118 30L148 46M178 35L203 21" stroke="#d9ef8d" stroke-width="2.4"/>
+              <circle cx="131" cy="28" r="2.6" fill="#f7ffcf" stroke="none" opacity=".85"/>
+            </g>
+
+            <!-- Soft rosy blush cheeks -->
+            <g id="cheeks" stroke="none">
+              <ellipse cx="83" cy="181" rx="33" ry="21" fill="url(#blush)"/>
+              <ellipse cx="237" cy="181" rx="33" ry="21" fill="url(#blush)"/>
+              <g stroke="#f07e68" stroke-width="2.2" stroke-linecap="round" opacity=".48">
+                <path d="M72 179L68 184M81 178L77 184"/>
+                <path d="M238 178L242 184M247 179L251 184"/>
+              </g>
+            </g>
+
+            <!-- Eyes: open (default/listen/think/speak), happy (pet), rest (goodnight) -->
+            <g id="eyes" stroke="none">
+              <g id="eyes-open">
+                <ellipse cx="108" cy="154" rx="12" ry="15.5" fill="#41291c"/>
+                <ellipse cx="212" cy="154" rx="12" ry="15.5" fill="#41291c"/>
+                <path d="M100 162Q108 168 116 162" stroke="#7d4f32" stroke-width="2.6" fill="none" opacity=".6"/>
+                <path d="M204 162Q212 168 220 162" stroke="#7d4f32" stroke-width="2.6" fill="none" opacity=".6"/>
+                <g id="eye-glints" fill="white">
+                  <circle cx="104.5" cy="148.5" r="4.4"/>
+                  <circle cx="208.5" cy="148.5" r="4.4"/>
+                  <circle cx="111.5" cy="159" r="2" opacity=".9"/>
+                  <circle cx="215.5" cy="159" r="2" opacity=".9"/>
+                </g>
+              </g>
+              <g id="eyes-happy" fill="none" stroke="#452c1e" stroke-width="5.2" stroke-linecap="round">
+                <path d="M95 156Q108 139 121 156"/>
+                <path d="M199 156Q212 139 225 156"/>
+              </g>
+              <g id="eyes-rest" fill="none" stroke="#5b3b28" stroke-width="4.8" stroke-linecap="round">
+                <path d="M95 155Q108 167 121 155"/>
+                <path d="M199 155Q212 167 225 155"/>
+              </g>
+            </g>
+
+            <!-- Mouth expressions synced strictly to A1 voiceState & resting -->
+            <g id="mouth-group">
+              <path id="mouth" d="M143 168Q160 190 177 168" fill="none" stroke="#452c1e" stroke-width="4.8"/>
+              <path id="mouth-listen" d="M148 171Q160 183 172 171" fill="none" stroke="#452c1e" stroke-width="4.6"/>
+              <path id="mouth-think" d="M150 175Q155 170 161 175T171 173" fill="none" stroke="#452c1e" stroke-width="4.4"/>
+              <g id="mouth-talk">
+                <path d="M146 169Q160 165 174 169Q175 189 160 190Q145 189 146 169Z" fill="#d96a4e" stroke="#452c1e" stroke-width="4.2"/>
+                <ellipse cx="160" cy="183" rx="6.5" ry="3.8" fill="#ff9e85" stroke="none"/>
+              </g>
+              <path id="mouth-rest" d="M151 174Q160 180 169 174" fill="none" stroke="#62412d" stroke-width="4.2"/>
+              <path id="mouth-happy" d="M141 167Q160 195 179 167Z" fill="#f0896b" stroke="#452c1e" stroke-width="4.2"/>
+            </g>
+
+            <!-- Cozy knitted terracotta-red bandana & 3D golden bell -->
+            <path d="M84 220Q160 245 236 220L192 252Q164 265 156 260L128 249Z" fill="url(#scarf)"/>
+            <path d="M100 225Q160 241 222 224" stroke="#fff4ce" stroke-width="2.4" stroke-dasharray="4 6" fill="none"/>
+            <path d="M132 243Q161 251 190 243" stroke="#fff0c0" stroke-width="1.8" stroke-dasharray="3 5" opacity=".7" fill="none"/>
+            <g id="bell">
+              <circle cx="161" cy="245" r="12.5" fill="url(#gold-bell)"/>
+              <path d="M151 247Q161 251 171 247" stroke="#a66010" stroke-width="2" fill="none"/>
+              <circle cx="161" cy="251" r="2.2" fill="#8b4e0b" stroke="none"/>
+              <circle cx="157" cy="240" r="3.6" fill="#fff9cf" stroke="none"/>
+            </g>
+
+            <!-- Plump fluffy hugging paws -->
+            <path id="hand-left" d="M54 202Q72 179 95 210C112 236 74 241 61 227Q51 217 54 202Z" fill="url(#dough)"/>
+            <path id="hand-right" d="M265 202Q247 179 224 210C207 236 245 241 258 227Q268 217 265 202Z" fill="url(#dough)"/>
+            <g id="bun-hat-overlay" fill="none" stroke="none"></g>
+          </g>
+        </svg>
+      </button>
+      <div id="riddle"></div>
+      <div id="voice-status" role="status" aria-live="polite" hidden></div>
+      <div id="rec-hud" hidden>
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span id="rec-timer" aria-live="off">00:00 / 00:30</span>
+        <div id="rec-meter" aria-hidden="true" hidden>
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </div>
+        <span id="rec-slide-tip">上滑取消</span>
+      </div>
+      <div id="rec-preview" role="region" aria-label="本地录音试听" hidden>
+        <div id="rec-preview-meta"></div>
+        <div id="rec-preview-actions"></div>
+        <audio id="rec-audio" preload="metadata" hidden></audio>
+      </div>
+      <div id="turn-actions" role="group" aria-label="语音回合操作" hidden></div>
+      <div id="voice-error-actions" role="group" aria-label="语音异常操作" hidden></div>
+      <audio id="tts-audio" preload="auto" hidden></audio>
+    </div>
+    <div id="tools">
+      <details id="extras"><summary aria-label="更多小屋玩法">•••</summary><div id="quick"></div></details>
+      <div id="talkbar">
+        <button id="type" type="button" aria-label="文字输入" title="打字聊天"></button>
+        <button id="ptt-btn" type="button" class="primary ptt-main">按住说话</button>
+        <button id="rec-cancel" type="button" class="danger" hidden>取消</button>
+        <button id="convo" type="button" class="primary" hidden>开始对话</button>
+        <button id="convo-ctrl" type="button" class="secondary" hidden></button>
+        <button id="convo-end" type="button" class="danger" hidden>结束对话</button>
+        <button id="mic" type="button" aria-label="单轮语音" title="单轮语音（识别后核对再发）" hidden></button>
+        <button id="history" type="button" aria-label="本次对话" title="本次对话"></button>
+      </div>
+      <div id="ptt-caption" aria-hidden="true">按住说话 · 上滑取消</div>
+    </div>
+  </main>
+  <section id="complex-chat" aria-label="复杂模式对话" hidden></section>
+  <section id="page" hidden></section>
+  <nav aria-label="主导航"></nav>
+</div>
+<dialog id="sheet">
+  <form id="form">
+    <div class="row">
+      <h2 id="title"></h2>
+      <button type="button" id="close" aria-label="关闭">×</button>
+    </div>
+    <div id="content"></div>
+    <div id="entry">
+      <textarea rows="3" id="input" placeholder="说说今天的小事…" aria-label="输入内容"></textarea>
+      <button class="primary" id="send">发送</button>
+    </div>
+  </form>
+</dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<script type="module" src="/main.js"></script>
+</body>
+</html>

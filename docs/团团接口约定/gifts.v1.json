@@ -1,0 +1,654 @@
+{
+  "version": "gifts.v1",
+  "mode": "fixture",
+  "scenarios": [
+    {
+      "id": "create",
+      "method": "POST",
+      "path": "/api/gifts/create",
+      "request": {
+        "role": 2,
+        "event": "gift-create",
+        "expected_revision": 0,
+        "recipient_role": 1,
+        "goal": "生日选礼",
+        "deadline": "2027-01-09",
+        "timezone": "Asia/Shanghai",
+        "budget_fen": 30000,
+        "currency": "CNY",
+        "include_shipping": true,
+        "category": "reading_lamp",
+        "required": {
+          "rechargeable": true,
+          "mount_excluded": [
+            "clip"
+          ]
+        },
+        "preferred": {
+          "warm_light": true,
+          "physical_button": true
+        }
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "task_id": "gift-01",
+        "revision": 1,
+        "state": "draft",
+        "missing": []
+      }
+    },
+    {
+      "id": "plan",
+      "method": "POST",
+      "path": "/api/gifts/plan",
+      "request": {
+        "role": 2,
+        "event": "gift-plan",
+        "expected_revision": 1,
+        "task_id": "gift-01"
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "task_id": "gift-01",
+        "revision": 2,
+        "state": "ready",
+        "budget_fen": 30000,
+        "currency": "CNY",
+        "candidates": [
+          {
+            "candidate_id": "item-E",
+            "sku": "E",
+            "title": "暖光阅读灯 · 大底座按键款",
+            "price_fen": 15900,
+            "currency": "CNY",
+            "shipping_fen": 0,
+            "source": "模拟商品库",
+            "checked_at": "2027-01-02T10:00:00+08:00",
+            "reasons": [
+              "可充电",
+              "暖光",
+              "实体按键"
+            ],
+            "image_url": null,
+            "open_enabled": false,
+            "url": null
+          },
+          {
+            "candidate_id": "item-B",
+            "sku": "B",
+            "title": "暖光阅读灯 · 小底座款",
+            "price_fen": 19900,
+            "currency": "CNY",
+            "shipping_fen": 0,
+            "source": "模拟商品库",
+            "checked_at": "2027-01-02T10:00:00+08:00",
+            "reasons": [
+              "可充电",
+              "暖光"
+            ],
+            "image_url": null,
+            "open_enabled": false,
+            "url": null
+          }
+        ],
+        "pending": [
+          {
+            "candidate_id": "item-F",
+            "sku": "F",
+            "title": "暖光阅读灯 · 供电待核实",
+            "price_fen": 12900,
+            "currency": "CNY",
+            "shipping_fen": 0,
+            "source": "模拟商品库",
+            "checked_at": "2027-01-02T10:00:00+08:00",
+            "reasons": [
+              "供电方式未知"
+            ],
+            "image_url": null,
+            "open_enabled": false,
+            "url": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "analyze",
+      "method": "POST",
+      "path": "/api/vision/analyze",
+      "request": {
+        "role": 1,
+        "event": "gift-analyze",
+        "expected_revision": 0,
+        "purpose": "gift",
+        "fixture_image": "table-1",
+        "save": false
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "analysis_id": "view-01",
+        "revision": 1,
+        "quality": "usable",
+        "observations": [
+          "桌面可见书本和台灯"
+        ],
+        "unknown": [
+          "可用宽度",
+          "附近是否有插座"
+        ],
+        "questions": [
+          {
+            "key": "small_base",
+            "text": "挑灯时要优先小底座吗？"
+          }
+        ]
+      }
+    },
+    {
+      "id": "confirm",
+      "method": "POST",
+      "path": "/api/wishes/confirm",
+      "request": {
+        "role": 1,
+        "event": "gift-confirm",
+        "expected_revision": 1,
+        "analysis_id": "view-01",
+        "key": "small_base",
+        "value": true,
+        "confirmed": true,
+        "scope": "one_gift",
+        "target_role": 2,
+        "expires_at": "2027-01-09T00:00:00+08:00",
+        "allow": {
+          "ranking": true,
+          "explain": false,
+          "external_search": false,
+          "share_image": false
+        }
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "wish_id": "wish-01",
+        "revision": 2,
+        "state": "active"
+      }
+    },
+    {
+      "id": "revise",
+      "method": "POST",
+      "path": "/api/gifts/revise",
+      "request": {
+        "role": 2,
+        "event": "gift-revise",
+        "expected_revision": 2,
+        "task_id": "gift-01",
+        "refresh_preferences": true
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "task_id": "gift-01",
+        "revision": 3,
+        "state": "ready",
+        "budget_fen": 30000,
+        "currency": "CNY",
+        "candidates": [
+          {
+            "candidate_id": "item-B",
+            "sku": "B",
+            "title": "暖光阅读灯 · 小底座款",
+            "price_fen": 19900,
+            "currency": "CNY",
+            "shipping_fen": 0,
+            "source": "模拟商品库",
+            "checked_at": "2027-01-02T10:00:00+08:00",
+            "reasons": [
+              "可充电",
+              "暖光"
+            ],
+            "image_url": null,
+            "open_enabled": false,
+            "url": null
+          },
+          {
+            "candidate_id": "item-E",
+            "sku": "E",
+            "title": "暖光阅读灯 · 大底座按键款",
+            "price_fen": 15900,
+            "currency": "CNY",
+            "shipping_fen": 0,
+            "source": "模拟商品库",
+            "checked_at": "2027-01-02T10:00:00+08:00",
+            "reasons": [
+              "可充电",
+              "暖光",
+              "实体按键"
+            ],
+            "image_url": null,
+            "open_enabled": false,
+            "url": null
+          }
+        ],
+        "pending": [
+          {
+            "candidate_id": "item-F",
+            "sku": "F",
+            "title": "暖光阅读灯 · 供电待核实",
+            "price_fen": 12900,
+            "currency": "CNY",
+            "shipping_fen": 0,
+            "source": "模拟商品库",
+            "checked_at": "2027-01-02T10:00:00+08:00",
+            "reasons": [
+              "供电方式未知"
+            ],
+            "image_url": null,
+            "open_enabled": false,
+            "url": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "open_disabled",
+      "method": "POST",
+      "path": "/api/gifts/open",
+      "request": {
+        "role": 2,
+        "event": "gift-open-disabled",
+        "expected_revision": 3,
+        "task_id": "gift-01",
+        "candidate_id": "item-B"
+      },
+      "status": 403,
+      "response": {
+        "mode": "fixture",
+        "code": "FIXTURE_ONLY",
+        "message": "模拟商品，不能跳转或支付。",
+        "retryable": false
+      }
+    },
+    {
+      "id": "revoke",
+      "method": "POST",
+      "path": "/api/wishes/revoke",
+      "request": {
+        "role": 1,
+        "event": "gift-revoke",
+        "expected_revision": 2,
+        "wish_id": "wish-01"
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "wish_id": "wish-01",
+        "revision": 3,
+        "state": "revoked"
+      }
+    },
+    {
+      "id": "invalidated",
+      "method": "POST",
+      "path": "/api/gifts/status",
+      "request": {
+        "role": 2,
+        "task_id": "gift-01"
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "task_id": "gift-01",
+        "revision": 4,
+        "state": "replan_required",
+        "candidates": [],
+        "pending": []
+      }
+    },
+    {
+      "id": "stale",
+      "method": "POST",
+      "path": "/api/gifts/open",
+      "request": {
+        "role": 2,
+        "event": "gift-stale",
+        "expected_revision": 3,
+        "task_id": "gift-01",
+        "candidate_id": "item-B"
+      },
+      "status": 409,
+      "response": {
+        "mode": "fixture",
+        "code": "STALE_REVISION",
+        "message": "条件已变化，请刷新。",
+        "retryable": false,
+        "revision": 4
+      }
+    },
+    {
+      "id": "replan",
+      "method": "POST",
+      "path": "/api/gifts/plan",
+      "request": {
+        "role": 2,
+        "event": "gift-replan",
+        "expected_revision": 4,
+        "task_id": "gift-01"
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "task_id": "gift-01",
+        "revision": 5,
+        "state": "ready",
+        "budget_fen": 30000,
+        "currency": "CNY",
+        "candidates": [
+          {
+            "candidate_id": "item-E",
+            "sku": "E",
+            "title": "暖光阅读灯 · 大底座按键款",
+            "price_fen": 15900,
+            "currency": "CNY",
+            "shipping_fen": 0,
+            "source": "模拟商品库",
+            "checked_at": "2027-01-02T10:00:00+08:00",
+            "reasons": [
+              "可充电",
+              "暖光",
+              "实体按键"
+            ],
+            "image_url": null,
+            "open_enabled": false,
+            "url": null
+          },
+          {
+            "candidate_id": "item-B",
+            "sku": "B",
+            "title": "暖光阅读灯 · 小底座款",
+            "price_fen": 19900,
+            "currency": "CNY",
+            "shipping_fen": 0,
+            "source": "模拟商品库",
+            "checked_at": "2027-01-02T10:00:00+08:00",
+            "reasons": [
+              "可充电",
+              "暖光"
+            ],
+            "image_url": null,
+            "open_enabled": false,
+            "url": null
+          }
+        ],
+        "pending": [
+          {
+            "candidate_id": "item-F",
+            "sku": "F",
+            "title": "暖光阅读灯 · 供电待核实",
+            "price_fen": 12900,
+            "currency": "CNY",
+            "shipping_fen": 0,
+            "source": "模拟商品库",
+            "checked_at": "2027-01-02T10:00:00+08:00",
+            "reasons": [
+              "供电方式未知"
+            ],
+            "image_url": null,
+            "open_enabled": false,
+            "url": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "method": "POST",
+      "path": "/api/gifts/revise",
+      "request": {
+        "role": 2,
+        "event": "gift-empty",
+        "expected_revision": 5,
+        "task_id": "gift-01",
+        "budget_fen": 10000
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "task_id": "gift-01",
+        "revision": 6,
+        "budget_fen": 10000,
+        "currency": "CNY",
+        "state": "no_match",
+        "candidates": [],
+        "pending": [],
+        "message": "预算内没有匹配项。要修改预算吗？"
+      }
+    },
+    {
+      "id": "cancel",
+      "method": "POST",
+      "path": "/api/gifts/cancel",
+      "request": {
+        "role": 2,
+        "event": "gift-cancel",
+        "expected_revision": 6,
+        "task_id": "gift-01"
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "task_id": "gift-01",
+        "revision": 7,
+        "state": "cancelled",
+        "candidates": [],
+        "pending": []
+      }
+    },
+    {
+      "id": "answer",
+      "method": "POST",
+      "path": "/api/gifts/answer",
+      "request": {
+        "role": 1,
+        "event": "gift-answer",
+        "expected_revision": 1,
+        "invitation_id": "ask-02",
+        "decision": "skip"
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "state": "skipped",
+        "revision": 2
+      }
+    },
+    {
+      "id": "waiting",
+      "method": "POST",
+      "path": "/api/gifts/status",
+      "request": {
+        "role": 2,
+        "task_id": "gift-02"
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "task_id": "gift-02",
+        "revision": 2,
+        "state": "waiting",
+        "message": "有条件待确认",
+        "candidates": [],
+        "pending": []
+      }
+    },
+    {
+      "id": "compare",
+      "method": "POST",
+      "path": "/api/vision/compare",
+      "request": {
+        "role": 1,
+        "event": "gift-compare",
+        "expected_revision": 0,
+        "asset_ids": [
+          "plant-old",
+          "plant-new"
+        ],
+        "same_object_confirmed": true
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "revision": 1,
+        "observations": [
+          "第二张能看见更多叶片"
+        ],
+        "unknown": [
+          "实际高度变化"
+        ]
+      }
+    },
+    {
+      "id": "image_error",
+      "method": "POST",
+      "path": "/api/vision/analyze",
+      "request": {
+        "role": 1,
+        "event": "gift-image-error",
+        "expected_revision": 0,
+        "purpose": "gift",
+        "fixture_image": "unreadable",
+        "save": false
+      },
+      "status": 422,
+      "response": {
+        "mode": "fixture",
+        "code": "IMAGE_UNCLEAR",
+        "message": "照片不清楚，请重拍或手动填写。",
+        "retryable": false
+      }
+    },
+    {
+      "id": "denied",
+      "method": "POST",
+      "path": "/api/gifts/status",
+      "request": {
+        "role": 0,
+        "task_id": "gift-01"
+      },
+      "status": 403,
+      "response": {
+        "mode": "fixture",
+        "code": "FORBIDDEN",
+        "message": "无法查看此任务。",
+        "retryable": false
+      }
+    },
+    {
+      "id": "search_error",
+      "method": "POST",
+      "path": "/api/gifts/plan",
+      "request": {
+        "role": 2,
+        "event": "gift-search-error",
+        "expected_revision": 1,
+        "task_id": "gift-01"
+      },
+      "status": 503,
+      "response": {
+        "mode": "fixture",
+        "code": "SEARCH_UNAVAILABLE",
+        "message": "暂时无法搜索，请稍后重试。",
+        "retryable": true
+      }
+    },
+    {
+      "id": "price_changed",
+      "method": "POST",
+      "path": "/api/gifts/open",
+      "request": {
+        "role": 2,
+        "event": "gift-price-changed",
+        "expected_revision": 3,
+        "task_id": "gift-01",
+        "candidate_id": "item-B"
+      },
+      "status": 409,
+      "response": {
+        "mode": "fixture",
+        "code": "PRICE_CHANGED",
+        "message": "价格超过预算，已移出候选。",
+        "retryable": false,
+        "revision": 4,
+        "price_fen": 31900,
+        "currency": "CNY",
+        "candidates": [
+          {
+            "candidate_id": "item-E",
+            "sku": "E",
+            "title": "暖光阅读灯 · 大底座按键款",
+            "price_fen": 15900,
+            "currency": "CNY",
+            "shipping_fen": 0,
+            "source": "模拟商品库",
+            "checked_at": "2027-01-02T10:00:00+08:00",
+            "reasons": [
+              "可充电",
+              "暖光",
+              "实体按键"
+            ],
+            "image_url": null,
+            "open_enabled": false,
+            "url": null
+          }
+        ],
+        "pending": [
+          {
+            "candidate_id": "item-F",
+            "sku": "F",
+            "title": "暖光阅读灯 · 供电待核实",
+            "price_fen": 12900,
+            "currency": "CNY",
+            "shipping_fen": 0,
+            "source": "模拟商品库",
+            "checked_at": "2027-01-02T10:00:00+08:00",
+            "reasons": [
+              "供电方式未知"
+            ],
+            "image_url": null,
+            "open_enabled": false,
+            "url": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "trace",
+      "method": "POST",
+      "path": "/api/agent/trace",
+      "request": {
+        "role": 2,
+        "task_id": "gift-01",
+        "cursor": null
+      },
+      "status": 200,
+      "response": {
+        "mode": "fixture",
+        "task_id": "gift-01",
+        "revision": 3,
+        "events": [
+          {
+            "step": "filter",
+            "status": "completed"
+          },
+          {
+            "step": "rank",
+            "status": "completed"
+          }
+        ],
+        "cursor": null
+      }
+    }
+  ]
+}

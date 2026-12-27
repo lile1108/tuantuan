@@ -1,0 +1,45 @@
+{
+  "/api/gifts/invite": {
+    "role": 2,
+    "event": "invite1",
+    "expected_revision": 1,
+    "task_id": "TASK",
+    "target_role": 0,
+    "kind": "blessing",
+    "confirmed": true
+  },
+  "/api/gifts/answer": {
+    "role": 0,
+    "event": "reply1",
+    "expected_revision": 1,
+    "invitation_id": "INVITE",
+    "decision": "submit",
+    "text": "祝你天天开心"
+  },
+  "/api/gifts/graph": {
+    "role": 2,
+    "task_id": "TASK"
+  },
+  "/api/skills/draft": {
+    "role": 2,
+    "event": "teach1",
+    "expected_revision": 0,
+    "name": "周末选择器",
+    "trigger": "周末去哪",
+    "instruction": "先问想去哪，再问想和谁去，最后生成计划"
+  },
+  "/api/skills/list": {
+    "role": 0
+  },
+  "/api/skills/action": {
+    "role": 2,
+    "event": "try1",
+    "expected_revision": 1,
+    "skill_id": "SKILL",
+    "action": "start"
+  },
+  "/api/skills/match": {
+    "role": 0,
+    "text": "周末去哪"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "version": "wishes.v1",
+  "confirm": {
+    "role": 1,
+    "event": "wish-example-1",
+    "expected_revision": 0,
+    "key": "small_base",
+    "value": true,
+    "confirmed": true,
+    "scope": "gift",
+    "target_role": 2,
+    "expires_at": "2027-01-09T00:00:00+08:00",
+    "allow": {
+      "ranking": true,
+      "explain": false,
+      "external_search": false,
+      "share_image": false
+    }
+  },
+  "revoke": {
+    "role": 1,
+    "wish_id": "replace-with-response-id",
+    "expected_revision": 1,
+    "event": "wish-example-2"
+  }
+}
